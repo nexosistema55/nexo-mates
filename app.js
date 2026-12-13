@@ -2202,6 +2202,7 @@ async function loadCloudMonthlyClosures() {
   state.monthlyClosures = [...saved, ...localOnly]
     .sort((a, b) => String(b.monthKey).localeCompare(String(a.monthKey)));
   persistStateLocalOnly();
+  renderMonthlyClosures();
   return true;
 }
 
@@ -9174,6 +9175,7 @@ function renderConnection() {
 function renderDashboard() {
   state.selectedMonth = state.selectedMonth || currentMonthKey();
   renderMonthSelector();
+  renderMonthlyClosures();
   requestCloudDashboardSummary(state.selectedMonth);
   const todaySales = state.sales.filter((sale) => sale.date === todayIso());
   const monthSales = state.sales.filter((sale) => monthKeyFromDate(sale.date) === state.selectedMonth);
@@ -9185,7 +9187,6 @@ function renderDashboard() {
     document.querySelectorAll("#dashboard .metric strong").forEach((node) => { node.textContent = "—"; });
     const chart = document.getElementById("monthlyChart");
     if (chart) chart.replaceChildren();
-    renderMonthlyClosures();
     return;
   }
   let todayLocalRevenue = sum(todaySales.filter((sale) => sale.channel === "local"), (sale) => sale.total);
